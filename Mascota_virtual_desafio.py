@@ -1,13 +1,28 @@
 # importar el modulo random
 # import imagen desde el archivo mascota.py
-
+import random
+from mascota import imagen
 
 class MascotaVirtual:
     def __init__(self, nombre):
-        pass
+        self.nombre = nombre
+        self.felicidad = 100
+        self.hambre = 0
+        self.imagen = imagen.inicio
+        self.imagen_feliz = imagen.feliz
+        self.imagen_disgustado = imagen.disgustado
+        self.imagen_triste = imagen.triste
+        self.imagen_muerto = imagen.muerto
 
     def alimentar(self):
-        pass
+        self.felicidad = 0 if self.felicidad < 0 else random.randint(5, 10)
+        if self.hambre == 0:
+            print(self.imagen_disgustado)
+            print(f"{self.nombre}, está lleno. Ya no puede comer más!")
+        else:
+            self.hambre = 0 if self.hambre < 0 else random.randint(10, 15)
+            print(self.imagen_feliz)
+            print(f"{self.nombre} has sido alimentado")
 
     def jugar(self):
         pass
@@ -15,11 +30,15 @@ class MascotaVirtual:
     def estado_animo(self):
         pass
 
-    def presentacion(self):  # opcional
-        pass
+    def presentacion(self):
+        print(
+            f"\n╔════════════════════════════════════╗\n║     Te presento a tu mascota!      ║\n╚════════════════════════════════════╝\n{self.imagen}\tSu nombre es {self.nombre}"
+        )
 
-    def despedida(self):  # opcional
-        pass
+    def despedida(self):
+        print(
+            f"\n╔════════════════════════════════════╗\n║             Nos vemos!             ║\n╚════════════════════════════════════╝{self.imagen}╔════════════════════════════════════╗\n║        Jueguemos otro día!         ║\n╚════════════════════════════════════╝\n"
+        )
 
 
 # Crear una instancia de MascotaVirtual
