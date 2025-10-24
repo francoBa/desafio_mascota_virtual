@@ -1,13 +1,13 @@
 # importar el modulo random
 # import imagen desde el archivo mascota.py
-import random
+from random import randint
 from mascota import imagen
 
 class MascotaVirtual:
     def __init__(self, nombre):
         self.nombre = nombre
-        self.felicidad = 100
-        self.hambre = 70
+        self.felicidad = 0
+        self.hambre = 100
         self.imagen = imagen.inicio
         self.imagen_feliz = imagen.feliz
         self.imagen_disgustado = imagen.disgustado
@@ -15,12 +15,14 @@ class MascotaVirtual:
         self.imagen_muerto = imagen.muerto
 
     def alimentar(self):
-        self.felicidad = 0 if self.felicidad < 0 else random.randint(5, 10)
+        self.felicidad -= randint(5, 10)
+        if self.felicidad < 0: self.felicidad = 0
         if self.hambre == 0:
             print(self.imagen_disgustado)
             print(f"{self.nombre}, está lleno. Ya no puede comer más!")
         else:
-            self.hambre = 0 if self.hambre < 0 else random.randint(10, 15)
+            self.hambre -= randint(10, 15)
+            if self.hambre < 0: self.hambre = 0
             print(self.imagen_feliz)
             print(f"{self.nombre} has sido alimentado")
 
@@ -41,7 +43,7 @@ class MascotaVirtual:
         )
 
 interfaz_inicio = "\n╔════════════════════════════════════╗\n║       Bienvenido a tu primer       ║\n║          mascota virtual!          ║\n╚════════════════════════════════════╝\n"
-interfaz_juego = "\n╔════════════════════════════════════╗\n║       Opciones disponibles:        ║\n║                                    ║\n║ 1 - Alimentar            ║\n║ 4 - Salir                          ║\n║                                    ║\n╚════════════════════════════════════╝\n"
+interfaz_juego = "\n╔════════════════════════════════════╗\n║       Opciones disponibles:        ║\n║                                    ║\n║ 1 - Alimentar                      ║\n║ 4 - Salir                          ║\n║                                    ║\n╚════════════════════════════════════╝\n"
 
 
 print(interfaz_inicio)

@@ -1,1 +1,3 @@
-# desafio_mascota_virtual
+# desafío_mascota_virtual
+
+[Instrucciones del desafío](/mascota_virtual.md)
